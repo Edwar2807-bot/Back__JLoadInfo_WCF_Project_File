@@ -1,0 +1,121 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+##################################
+# Java / Maven
+##################################
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+##################################
+# Spring Boot
+##################################
+application-*.yml
+application-*.yaml
+application-*.properties
+!application-example.yml
+
+##################################
+# IDEs
+##################################
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+##################################
+# OS
+##################################
+.DS_Store
+Thumbs.db
+
+##################################
+# Docker
+##################################
+docker-compose.override.yml
+.env
+.env.*
+*.env
+
+##################################
+# Logs
+##################################
+logs/
+*.log
+
+##################################
+# Mongo / MySQL (volúmenes locales)
+##################################
+data/
+mongo-data/
+mysql-data/
+db-data/
+
+##################################
+# Test & Coverage
+##################################
+coverage/
+jacoco/
+*.exec
+
+##################################
+# Temporary files
+##################################
+tmp/
+temp/
+*.swp
+*.bak
+*.orig
+
+##################################
+# Security / Secrets
+##################################
+*.keystore
+*.jks
+*.pem
+*.crt
+*.key
+secrets/

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            targetNamespace="http://project.example.com/file-report/soap"
+            xmlns:tns="http://project.example.com/file-report/soap"
+            elementFormDefault="qualified">
+
+    <!-- ===== Requests ===== -->
+
+    <xsd:element name="GetFileByUuidRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="uuid" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="ListFilesByUserRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="userId" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!-- ===== DTO ===== -->
+
+    <xsd:complexType name="FileReportDto">
+        <xsd:sequence>
+            <xsd:element name="uuid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="fileName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="contentType" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="fileSize" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="userId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="error" type="xsd:boolean"/>
+            <xsd:element name="errorMessage" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <!-- ===== Responses ===== -->
+
+    <xsd:element name="GetFileByUuidResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="result" type="tns:FileReportDto"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="ListFilesByUserResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="results" type="tns:FileReportDto" minOccurs="0" maxOccurs="unbounded"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+</xsd:schema>

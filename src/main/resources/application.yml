@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: back-loadinfo-file-java
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+
+# Config propia del proyecto
+app:
+  mysql:
+    username: fileuser
+    password: filepass123
+    read-replicas:
+      - jdbc:mysql://mysql-slave-1:3306/file_service_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      - jdbc:mysql://mysql-slave-2:3306/file_service_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+  mongo:
+    database: file_service_db
+    # Si tienes auth, aquí agregas user/pass en el URI.
+    read-replicas:
+      - mongodb://mongo-1:27017
+      - mongodb://mongo-2:27017
+
+soap:
+  namespace: "http://project.example.com/file-report/soap"
